@@ -2,6 +2,8 @@
 
 **Ten-minute challenge** · [Download the exercise](https://github.com/mohdazmi03/the-orchestrator/releases/download/v0.2.0-preview.2/first-job.zip) · [Try the finished product](https://mohdazmi03.github.io/the-orchestrator/)
 
+**Help test the first run** · We’re looking for people using Codex or Claude Code. Allow ten minutes from opening the README. Use these instructions without coaching. If you hit a blocker, stop and [report the step](https://github.com/mohdazmi03/the-orchestrator/issues/new?template=first-job.yml). You can use your usual agent subscription. Normal model usage may count toward your plan.
+
 Two bugs have been deliberately introduced into a disposable copy of Overlap’s scheduling engine. No accounts, customer data or production access are involved. You need a coding agent and Node.js 22.20+ with npm for this route.
 
 ## 1. Start clean
@@ -60,4 +62,4 @@ Keep any work you want before discarding the disposable folder. To use the skill
 
 **Already working on a real project?** Try “Trace our sign-up flow. Identify the riskiest untested outcome and propose a reproducible check. No edits.”
 
-[Share a result](https://github.com/mohdazmi03/the-orchestrator/issues/new/choose) with your agent version, time to first success and where you got stuck. Omit personal paths and private logs.
+[Share your result on GitHub](https://github.com/mohdazmi03/the-orchestrator/issues/new?template=first-job.yml) even if you stopped early. Include your agent, approximate minutes and the biggest point of friction. Reports are public and require a GitHub account. Leave out personal paths, logs and private code. Follow-up is optional.

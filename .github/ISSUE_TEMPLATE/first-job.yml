@@ -1,0 +1,49 @@
+name: First job feedback
+description: Share what happened in your ten-minute trial, even if you stopped early.
+title: "[First job] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying The Orchestrator. This report is public. Leave out private code, paths, logs, contact details and credentials. [Report security issues privately](https://github.com/mohdazmi03/the-orchestrator/security/advisories/new).
+  - type: input
+    id: setup
+    attributes:
+      label: Which agent and operating system did you use?
+      placeholder: Claude Code or Codex, version if known, OS and install method
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: How far did you get?
+      options:
+        - Stopped before install
+        - Could not install
+        - Installed but could not activate the skill
+        - Activated but the repair was incomplete
+        - Passed with help or after changing tests
+        - Independently verified all five with unchanged tests and no help
+        - Something else
+    validations:
+      required: true
+  - type: input
+    id: elapsed
+    attributes:
+      label: Minutes from opening the README to verification or stopping
+      placeholder: Rough estimate is fine
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: What slowed you down or made you trust the result?
+      description: A sentence is enough. Mention unexpected changes or trouble uninstalling.
+    validations:
+      required: true
+  - type: checkboxes
+    id: followup
+    attributes:
+      label: Optional follow-up
+      options:
+        - label: The maintainer may ask once in this public issue after a week whether I used it again.

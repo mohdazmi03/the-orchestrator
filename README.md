@@ -14,6 +14,8 @@
 
 Describe what you want to achieve. **The Orchestrator** turns that goal into acceptance criteria, coordinates the work and checks the result. You stay in one conversation, from the first product decision through an approved launch.
 
+**Looking for five early testers** · [Try the ten-minute challenge](docs/first-job.md) · [Tell us where you got stuck](https://github.com/mohdazmi03/the-orchestrator/issues/new?template=first-job.yml)
+
 [![One brief leads to a live product. The Orchestrator coordinates design, scheduling and independent tests, catches a broken link and verifies the release.](docs/launch.gif)](https://mohdazmi03.github.io/the-orchestrator/)
 
 **[Try Overlap live ↗](https://mohdazmi03.github.io/the-orchestrator/)** · [Watch 30 seconds](https://raw.githubusercontent.com/mohdazmi03/the-orchestrator/main/docs/launch.mp4) · [Transcript and launch evidence](docs/demo.md#transcript)
