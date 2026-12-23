@@ -1,0 +1,7 @@
+{
+  "name": "the-orchestrator-demo",
+  "private": true,
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}
