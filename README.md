@@ -1,76 +1,73 @@
-# The Orchestrator
+<h1 align="center">The Orchestrator</h1>
 
-**Getting Sh\*t Done** · [MIT](LICENSE) · [Install guide](docs/install.md) · [Tested agents](docs/compatibility.md)
+<p align="center"><strong>Getting Sh*t Done</strong> · One request, from investigation to a verified result.</p>
 
-Give your coding agent one job. It investigates how your project works, makes the smallest useful change, then shows what passed and what still needs checking.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="docs/demo.md">Run the demo</a> ·
+  <a href="docs/compatibility.md">Tested agents</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
 
-> Fix the settings menu wherever it’s shared. Follow our existing design. Check mobile and desktop. Keep everything local.
+A skill for **Codex, Claude Code and other coding agents**. Describe the outcome once. Your agent traces the affected code, coordinates help when needed and shows what passed and what still needs work.
 
-Small fixes stay small. For larger jobs the skill can coordinate independent work, inspect the integrated result and resume from a checkpoint. It works without a companion pack, startup hook or separate API key.
+[![A 25-second walkthrough of a mobile toolbar fix. Five CSV links collapse into one menu, Review stays visible and the first download takes longer.](docs/walkthrough.gif)](docs/demo.md)
 
-## Get started
+[Watch the MP4](https://raw.githubusercontent.com/mohdazmi03/the-orchestrator/main/docs/walkthrough.mp4) · [Read the transcript](docs/demo.md#transcript) · [See the measurements](docs/evaluation.md#timing-the-example)
 
-From this checkout or the extracted **orchestrator-tools** package, run **one** command in a POSIX shell. The [installer](orchestrator.sh) works offline and refuses to overwrite an existing copy.
+## Install
 
-| Your agent | Install | Try in a new chat |
-|---|---|---|
-| Codex | `sh orchestrator.sh install codex` | `$the-orchestrator Trace the login flow. No edits.` |
-| Claude Code | `sh orchestrator.sh install claude` | `/the-orchestrator Trace the login flow. No edits.` |
-| OpenCode and other compatible clients | `sh orchestrator.sh install universal` | Select **the-orchestrator** in the client. |
-
-Codex and universal use the same folder. Install once. The universal path also targets Cursor, GitHub Copilot, Gemini CLI, Cline and Windsurf. We verified file placement for those five. [See native test coverage](docs/compatibility.md).
-
-**Prefer a plugin?** [Add the local catalog to Codex or Claude Code](docs/install.md#optional-native-plugins). No public directory listing is required. Use one installation method per client.
-
-**No shell?** Copy [the whole skill directory](skills/the-orchestrator) to your host’s skills folder. For one project, updates, removal, Windows or an optional multi-agent installer, see the [install guide](docs/install.md). Your host provides its own model, tools and permissions.
-
-## Try it on your own code
-
-Start a fresh session in your project. Confirm the skill appears in the host's skill picker. Select **the-orchestrator** explicitly. If missing, check the destination contains `the-orchestrator/SKILL.md` without an extra nesting level. Try one of these requests.
-
-- **Investigate** — “Trace why the dashboard feels slow. Show measured bottlenecks and stop before editing.”
-- **Implement** — “Fix the mobile menu. Reuse our controls, check related pages and show the result. Local only.”
-- **Resume** — “Recheck this checkpoint against the current branch, finish the outstanding tests and stop at a draft PR.”
-
-The default implementation boundary is local. A PR, merge, deployment or outreach needs corresponding authority. Turning on a skill does not grant credentials or permissions. Browser verification stays pending if no renderer is available. No automatic telemetry or global instruction edits.
-
-
-## Run the optional challenge
-
-A fictional reporting app starts with five download links. A narrow screen hides Review. Can your agent fix it without breaking shared views?
-
-<img src="docs/before.png" width="235" alt="Five inline CSV links overflow on a phone, hiding Review"> <img src="docs/menu.png" width="235" alt="Five files open below Downloads with Review still beside it">
+Run this in your project with Node.js 22.20+ and npm. Choose your agent and installation scope when prompted. Review the destination before confirming.
 
 ```sh
-./orchestrator.sh demo
+npx skills@1.12.2 add mohdazmi03/the-orchestrator --skill the-orchestrator
 ```
 
-Open the printed HTML file. Start your agent in that temporary folder, select the skill and use the printed prompt. Only the synthetic starter is copied. Keep your agent away from the reference answer until you finish. Remove the disposable copy when done.
+**Prefer a shell or ZIP?** [Download the preview](https://github.com/mohdazmi03/the-orchestrator/releases/tag/v0.2.0-preview.1) or use the [shell, manual and native plugin instructions](docs/install.md). Pick one method per client. The skill itself needs no runtime, startup hook or extra API key.
 
-### Test your solution
+### Give it a first job
 
-For the optional checks, use Node 20+, npm and installed Chrome. Run these from this repository. Set `CHROME_BIN` to an alternate Chromium executable if necessary.
+Start a fresh session. Try a read-only task first.
 
-```sh
-npm ci --ignore-scripts
-./orchestrator.sh check /path/printed/by/demo
-CAPTURES=artifacts ./orchestrator.sh check
-node scripts/measure.mjs
+**Codex**
+```text
+$the-orchestrator Trace a user action. Show files and test steps. No edits.
 ```
 
-The first check should fail on the untouched starter. The second tests the included solution and saves screenshots. Inspect the images yourself. The timing experiment compares the two bundled examples. See [the rubric](evals/README.md) for limits and reproduction.
+**Claude Code**
+```text
+/the-orchestrator Trace a user action. Show files and test steps. No edits.
+```
 
-## Contribute a useful failure
+**Other agents** can select `the-orchestrator` in their skills picker if supported. Native plugins use [namespaced commands](docs/install.md#optional-native-plugins). We tested CLI activation in Codex and Claude Code, and discovery in OpenCode. [Check coverage for Cursor, Copilot, Gemini CLI, Cline and Windsurf](docs/compatibility.md).
 
-Share a small synthetic task, host version, expected behavior and what actually happened. Remove private logs, credentials and customer data. A reproducible counterexample helps us improve a decision without piling on rules.
+## What changes when you use it?
 
-[Core instructions](skills/the-orchestrator/SKILL.md) · [Evaluation](docs/evaluation.md) · [Credits](CREDITS.md)
+> Simplify report downloads into one menu, keep review easy to find, and see if you can make it faster. Verify locally. Don't publish anything.
 
-## Check and package
+In the [sample project](docs/demo.md), five links pushed **Review** off the screen. A screenshot caught a second bug after the first fix. The menu opened in the wrong place.
 
-Run `python3 scripts/check.py` (Python 3.9+ and a POSIX shell). The same offline check runs in [CI](.github/workflows/check.yml). It validates the catalogs and skill references, verifies installer behavior in a disposable home and writes two allowlisted archives plus `SHA256SUMS` in `dist/`.
+- **Follow the whole flow.** The report, archive and viewer all used the same toolbar. The archive needed just one download. The viewer needed none.
+- **Test what matters.** The agent corrected the menu position. The browser checks exercised the keyboard and compared all five downloaded files at 390 and 1280 pixels.
+- **Keep missed goals visible.** The first CSV took longer to save. The [trial report](docs/evaluation.md) leaves the speed goal open.
 
-- `the-orchestrator.zip` contains one standalone skill with its references, license and credits.
-- `orchestrator-tools.zip` adds both native manifests, marketplace catalogs, shell installer and setup docs. Use the full source checkout for the optional browser demo.
+[Try the challenge yourself →](docs/demo.md#run-the-challenge)
 
-To verify the downloads against the supplied file list, run `shasum -a 256 -c SHA256SUMS` inside `dist/` (or `sha256sum -c SHA256SUMS` on Linux). See [the evaluation notes](docs/evaluation.md) for what a passing package check covers.
+## How it works
+
+The [core skill](skills/the-orchestrator/SKILL.md) fits in one Markdown file. It uses your agent's existing tools and permissions. Small jobs stay with one agent. It reads three short guides as needed.
+
+| When | What the agent does |
+|---|---|
+| Work can split safely | [Assigns independent tasks](skills/the-orchestrator/references/delegation.md) if allowed, keeps one writer per file and checks the combined result. |
+| A session resumes | [Rechecks the original request](skills/the-orchestrator/references/continuity.md), your latest corrections and the current files before relying on old results. |
+| A change is ready | [Verifies the outcome](skills/the-orchestrator/references/verification.md), fixes what failed and reports any checks it couldn't run. |
+
+Implementation stays local by default. Ask explicitly for a pull request, merge or deployment. A skill guides behavior. Your host enforces permissions and supplies the model, browser and any additional agents.
+
+## Help improve it
+
+Found a task where the agent missed something? [Share a small reproducible example](CONTRIBUTING.md) or [report a security concern privately](SECURITY.md). A useful first contribution is a tested installation result for your client.
+
+[Installation and removal](docs/install.md) · [Evaluation scenarios](evals/README.md) · [Credits and inspiration](CREDITS.md) · [MIT license](LICENSE)
