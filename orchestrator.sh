@@ -56,6 +56,14 @@ case ${1:-help} in
     ;;
   demo)
     [ -d "$root/examples" ] || { echo "Demo requires the full source checkout." >&2; exit 1; }
+    case ${2:-overlap} in
+      overlap)
+        echo "Overlap at http://127.0.0.1:48217/ (Ctrl+C to stop)"
+        exec python3 -m http.server 48217 --bind 127.0.0.1 --directory "$root/examples/overlap"
+        ;;
+      toolbar) ;;
+      *) echo "Choose overlap or toolbar" >&2; exit 2 ;;
+    esac
     dest=$(mktemp -d "${TMPDIR:-/tmp}/export-toolbar.XXXXXXXX")
     cp -R "$root/examples/export-toolbar/." "$dest/"
     echo "Open $dest/index.html"
@@ -67,7 +75,7 @@ case ${1:-help} in
     exec node "$root/scripts/check.mjs" "${2:-$root/examples/solution}"
     ;;
   *)
-    echo 'Usage: ./orchestrator.sh install|update|remove HOST_OR_PATH | demo | check [APP_DIR]'
+    echo 'Usage: ./orchestrator.sh install|update|remove HOST_OR_PATH | demo [overlap|toolbar] | check [TOOLBAR_DIR]'
     echo "Hosts: codex claude universal cursor copilot gemini opencode cline windsurf"
     [ "${1:-help}" = help ]
     ;;

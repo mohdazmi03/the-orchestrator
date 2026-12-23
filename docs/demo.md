@@ -1,59 +1,59 @@
-# Can your agent catch the second bug?
+# From one brief to a live product
 
-[Play the captioned video · 25 seconds](https://raw.githubusercontent.com/mohdazmi03/the-orchestrator/main/docs/walkthrough.mp4) · [Results and timing](evaluation.md) · [Install](install.md)
+[Try Overlap](https://mohdazmi03.github.io/the-orchestrator/) · [Watch the 30-second walkthrough](https://raw.githubusercontent.com/mohdazmi03/the-orchestrator/main/docs/launch.mp4) · [Inspect the source](../examples/overlap)
 
-Fieldwork is a fictional reporting app. Its data is synthetic. The walkthrough uses Chrome captures of the bundled starter and the corrected implementation from the [paired trial](evaluation.md). The captions summarize the task and checks. The video omits agent thinking time.
+> Build and launch a meeting planner for teams across time zones. Let people set local working hours, share a time and download a calendar event. Verify the live result on desktop and mobile.
+
+This is a replay of a real build. The brief summarizes the goal. The walkthrough uses screenshots of the deployed app and condenses the work into six scenes. The delegation diagram illustrates who did what. The app is the result of the workflow. The skill runs inside your coding agent.
+
+## Try the result
+
+1. Open [a meeting on March 19](https://mohdazmi03.github.io/the-orchestrator/#date=2027-03-19&length=60&city=San+Francisco,540,1080&city=New+York,540,1080&city=London,540,1080&at=1805473800000). The same start is **09:30 in San Francisco**, **12:30 in New York** and **16:30 in London**.
+2. Choose a time and copy the link. Open it in a fresh browser. Save the calendar file and check the start in your time zone.
+3. Try [an outdated link](https://mohdazmi03.github.io/the-orchestrator/#date=2027-03-12&length=60&city=San+Francisco,540,1080&city=New+York,540,1080&city=London,540,1080&at=1805473800000). The time in the link no longer fits the date. You have to pick a valid start before sharing or downloading.
+
+Overlap supports two to six cities, same-day local working windows and meetings of 30, 60 or 90 minutes. The first city sets the date. Hours apply every day. The planner runs in your browser. A link includes each city, its hours and the selection. Anyone with the link can read those details. Saving downloads an ICS file. It doesn't reserve a room or email attendees.
 
 ## Transcript
 
-| Time | What happens |
+| Time | What happened |
 |---|---|
-| 0–5 s | The request is to group five exports, keep Review visible and check performance. On a 390 px viewport the page spans 651 px. Review is off screen. |
-| 5–10 s | Downloads and Review now fit side by side. A screenshot during development caught a detached menu. The corrected menu opens under its button. |
-| 10–15 s | Enter opens Downloads. Tab reaches North CSV. Escape closes the list and restores focus to Downloads. |
-| 15–20 s | Archive offers a direct North CSV link. Switching to Viewer leaves Review as the only toolbar action. These are simulated display states. |
-| 20–25 s | All five CSVs match at both widths. In the recorded desktop trial, median time from navigation to first completed CSV rose from 49.6 to 83.4 ms. The speed goal remains open. |
-
-<img src="before.png" width="270" alt="Starter with the row clipped after East CSV"> <img src="menu.png" width="270" alt="Corrected toolbar with Review visible and all five files inside Downloads">
+| 0–5 s | One brief sets the goal. A distributed team needs a time everyone can attend and a way to share it. |
+| 5–10 s | The lead agent owns the product, interface and integration. A second agent implements scheduling. A third writes tests independently from the agreed behavior. |
+| 10–15 s | The same three cities have one valid hour-long start on March 12, 2027 and five on March 19. US clocks have moved forward while UK clocks haven't. |
+| 15–20 s | A changed date in a shared link silently selects a different meeting. A new browser check reproduces the failure. The release waits. |
+| 20–25 s | The fix requires a new selection. A fresh review also catches sharing of the stale link and a misleading time range during the repeated autumn hour. The team adds checks for both. |
+| 25–30 s | With publication approved, the lead deploys the app to GitHub Pages and checks the public build in fresh desktop and mobile browser contexts. |
 
 ## Run the challenge
 
-Use a POSIX shell. Clone the full source to get the demo. The smaller installation ZIPs omit the examples.
+Install [the skill](install.md) and start a fresh session in an empty project. Use `$the-orchestrator` in Codex or `/the-orchestrator` in Claude Code, then paste this request.
 
-```sh
-git clone --depth 1 --branch v0.2.0-preview.1 https://github.com/mohdazmi03/the-orchestrator.git
-cd the-orchestrator
-sh orchestrator.sh demo
-```
+> Build a meeting planner for distributed teams. Find a shared hour across San Francisco, New York and London. Let me change cities and working hours, share a link and save a calendar event. Handle daylight saving and dates with no match. Use independent checks where available. Test on desktop and mobile. Stop at a working local build and a launch plan.
 
-Already in the source checkout? Run only the last command. It copies three starter files into a new temporary directory. Open the printed HTML file locally. Start your agent **in that temporary directory**, select the skill and paste the printed prompt. A project-only install in another directory won't apply here. Use a user-level installation or install in the temporary project.
-
-> Simplify report downloads into one menu, keep review easy to find, and see if you can make it faster. Verify locally. Don't publish anything.
-
-Keep the reference answer out of the agent's context. You can repeat the challenge any time by running the demo again. Remove the disposable directory when finished.
+Give the agent the outcome first. See whether it discovers the ambiguous clock hour and stale-link risk on its own. If you decide to publish, name the destination and what the agent is allowed to change.
 
 ## Check the result
 
-Without any developer tools, narrow the window, try every file, use Enter, Tab and Escape, then inspect Archive and Viewer. Compare the downloaded contents with the starter. Ask the agent what it measured and what remains open.
+Use the default branch for this example. The earlier preview ZIPs contain the skill and plugins. They omit the example apps.
 
-For automated checks, use Node 20+, npm and Chrome. In the **source checkout**, replace the example path with the temporary directory printed above. Before editing, capture the baseline. The untouched starter should fail the horizontal overflow check.
+```sh
+git clone https://github.com/mohdazmi03/the-orchestrator.git
+cd the-orchestrator
+node --test scripts/overlap.test.mjs
+```
+
+For the browser checks, use Node 20+, npm and Chrome. Set `CHROME_BIN` for another Chromium executable. The test opens a shared URL in an isolated guest session, checks the saved file's UTC timestamps and exercises stale links, no overlap and the repeated clock hour.
 
 ```sh
 npm ci --ignore-scripts
-CAPTURES=artifacts/before sh orchestrator.sh check /path/to/temporary-directory
+node scripts/overlap.browser.mjs https://mohdazmi03.github.io/the-orchestrator/
 ```
 
-After the fix, keep a separate set of screenshots.
+To test the bundled source locally, run `sh orchestrator.sh demo` with Python 3 installed. Keep the server open and run the browser command in another terminal with `http://127.0.0.1:48217/` instead of the public URL. Stop the server with Ctrl+C.
 
-```sh
-CAPTURES=artifacts/after sh orchestrator.sh check /path/to/temporary-directory
-```
+## Launch evidence
 
-The runner checks the fixture's markup and native downloads. [See the rubric](../evals/README.md) for other valid implementations. To test the bundled answer and compare its timings with the starter, run these separately.
+The [deployed revision](https://github.com/mohdazmi03/the-orchestrator/commit/078fc4ef97b9038e23aeb6a6c2261bac1f8543c5) passed the [Pages build](https://github.com/mohdazmi03/the-orchestrator/actions/runs/51245363976). We compared its four public application files with the tested source. Five scheduling tests passed. Chrome passed the guest-link and calendar checks at 1280 and 390 pixels. Those are browser viewports. Physical devices, calendar-client import and the experience of independent human users remain untested.
 
-```sh
-CAPTURES=artifacts/reference sh orchestrator.sh check
-node scripts/measure.mjs
-```
-
-Set `CHROME_BIN` to an alternate Chromium executable if needed. Inspect both widths in the screenshots. The timing script measures the two bundled examples only. A single local trial cannot predict your agent's performance.
+Want to try an existing codebase instead? The [smaller maintenance exercise](toolbar.md) starts with a shared toolbar and a hidden layout problem.

@@ -1,73 +1,67 @@
 <h1 align="center">The Orchestrator</h1>
 
-<p align="center"><strong>Getting Sh*t Done</strong> · One request, from investigation to a verified result.</p>
+<p align="center"><strong>Getting Sh*t Done</strong> · Give your coding agent the whole job.</p>
 
 <p align="center">
   <a href="#install">Install</a> ·
-  <a href="docs/demo.md">Run the demo</a> ·
+  <a href="https://mohdazmi03.github.io/the-orchestrator/">Try the live product</a> ·
+  <a href="docs/demo.md">How it shipped</a> ·
   <a href="docs/compatibility.md">Tested agents</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="LICENSE">MIT</a>
 </p>
 
-A skill for **Codex, Claude Code and other coding agents**. Describe the outcome once. Your agent traces the affected code, coordinates help when needed and shows what passed and what still needs work.
+Describe what you want to achieve. **The Orchestrator** turns that goal into acceptance criteria, coordinates the work and checks the result. You stay in one conversation, from the first product decision through an approved launch.
 
-[![A 25-second walkthrough of a mobile toolbar fix. Five CSV links collapse into one menu, Review stays visible and the first download takes longer.](docs/walkthrough.gif)](docs/demo.md)
+[![One brief leads to a live product. The Orchestrator coordinates design, scheduling and independent tests, catches a broken link and verifies the release.](docs/launch.gif)](https://mohdazmi03.github.io/the-orchestrator/)
 
-[Watch the MP4](https://raw.githubusercontent.com/mohdazmi03/the-orchestrator/main/docs/walkthrough.mp4) · [Read the transcript](docs/demo.md#transcript) · [See the measurements](docs/evaluation.md#timing-the-example)
+**[Try Overlap live ↗](https://mohdazmi03.github.io/the-orchestrator/)** · [Watch 30 seconds](https://raw.githubusercontent.com/mohdazmi03/the-orchestrator/main/docs/launch.mp4) · [Transcript and launch evidence](docs/demo.md#transcript)
 
 ## Install
 
-Run this in your project with Node.js 22.20+ and npm. Choose your agent and installation scope when prompted. Review the destination before confirming.
+For Codex, Claude Code and other compatible agents, run this in your project with Node.js 22.20+ and npm. Choose your scope and agents, then review the destination. The optional `find-skills` prompt can be declined.
 
 ```sh
 npx skills@1.12.2 add mohdazmi03/the-orchestrator --skill the-orchestrator
 ```
 
-**Prefer a shell or ZIP?** [Download the preview](https://github.com/mohdazmi03/the-orchestrator/releases/tag/v0.2.0-preview.1) or use the [shell, manual and native plugin instructions](docs/install.md). Pick one method per client. The skill itself needs no runtime, startup hook or extra API key.
+[Shell, ZIP and native plugins](docs/install.md) · [Update or uninstall](docs/install.md#install-from-github)
 
-### Give it a first job
+Open a fresh chat. Start with `$the-orchestrator` in **Codex** or `/the-orchestrator` in **Claude Code**. For native plugins, use [the namespaced form](docs/install.md#optional-native-plugins). On other supported clients, select the skill by name.
 
-Start a fresh session. Try a read-only task first.
-
-**Codex**
 ```text
-$the-orchestrator Trace a user action. Show files and test steps. No edits.
+$the-orchestrator Build a meeting planner for distributed teams.
+Find times everyone can make, share a link and save a calendar event.
+Verify it on desktop and mobile. Stop at a working local build.
 ```
 
-**Claude Code**
-```text
-/the-orchestrator Trace a user action. Show files and test steps. No edits.
-```
+## What happened on a real launch?
 
-**Other agents** can select `the-orchestrator` in their skills picker if supported. Native plugins use [namespaced commands](docs/install.md#optional-native-plugins). We tested CLI activation in Codex and Claude Code, and discovery in OpenCode. [Check coverage for Cursor, Copilot, Gemini CLI, Cline and Windsurf](docs/compatibility.md).
+We used this workflow to build [Overlap](https://mohdazmi03.github.io/the-orchestrator/). The lead agent owned product decisions, design and integration. One agent built the scheduling engine while another wrote tests from the agreed requirements. A fresh reviewer checked the result.
 
-## What changes when you use it?
+**A passing test suite missed a real problem.** Change the date in a shared link and the planner silently chose a different meeting. The lead reproduced it in Chrome, added a failing check and fixed the behavior. [Try the outdated link](https://mohdazmi03.github.io/the-orchestrator/#date=2027-03-12&length=60&city=San+Francisco,540,1080&city=New+York,540,1080&city=London,540,1080&at=1805473800000) and see why it asks you to choose again.
 
-> Simplify report downloads into one menu, keep review easy to find, and see if you can make it faster. Verify locally. Don't publish anything.
+After approval, the lead deployed to GitHub Pages, reopened the public link in a fresh browser and checked the downloaded calendar event at both screen sizes.
 
-In the [sample project](docs/demo.md), five links pushed **Review** off the screen. A screenshot caught a second bug after the first fix. The menu opened in the wrong place.
+[Run the challenge](docs/demo.md#run-the-challenge) · [Read the code](examples/overlap) · [Reproduce the checks](docs/demo.md#check-the-result)
 
-- **Follow the whole flow.** The report, archive and viewer all used the same toolbar. The archive needed just one download. The viewer needed none.
-- **Test what matters.** The agent corrected the menu position. The browser checks exercised the keyboard and compared all five downloaded files at 390 and 1280 pixels.
-- **Keep missed goals visible.** The first CSV took longer to save. The [trial report](docs/evaluation.md) leaves the speed goal open.
+## Give it a different job
 
-[Try the challenge yourself →](docs/demo.md#run-the-challenge)
-
-## How it works
-
-The [core skill](skills/the-orchestrator/SKILL.md) fits in one Markdown file. It uses your agent's existing tools and permissions. Small jobs stay with one agent. It reads three short guides as needed.
-
-| When | What the agent does |
+| Goal | Example brief |
 |---|---|
-| Work can split safely | [Assigns independent tasks](skills/the-orchestrator/references/delegation.md) if allowed, keeps one writer per file and checks the combined result. |
-| A session resumes | [Rechecks the original request](skills/the-orchestrator/references/continuity.md), your latest corrections and the current files before relying on old results. |
-| A change is ready | [Verifies the outcome](skills/the-orchestrator/references/verification.md), fixes what failed and reports any checks it couldn't run. |
+| Ship a major feature | “Add team invitations to our existing app. Reuse our permissions and design. Verify invite, expiry and revocation. Prepare a draft PR.” |
+| Investigate a regression | “Checkout got slower. Reproduce it, trace the requests, fix the cause and compare the same journey before and after.” |
+| Resume a release | “Read the handoff, reconcile it with the current branch and finish staging verification. Keep production untouched.” |
 
-Implementation stays local by default. Ask explicitly for a pull request, merge or deployment. A skill guides behavior. Your host enforces permissions and supplies the model, browser and any additional agents.
+## What the skill does
 
-## Help improve it
+The [core instructions](skills/the-orchestrator/SKILL.md) keep small jobs direct. For larger work the agent can load three short guides.
 
-Found a task where the agent missed something? [Share a small reproducible example](CONTRIBUTING.md) or [report a security concern privately](SECURITY.md). A useful first contribution is a tested installation result for your client.
+- [Delegation](skills/the-orchestrator/references/delegation.md) splits independent work, assigns one writer per file and brings the result back to the lead.
+- [Continuity](skills/the-orchestrator/references/continuity.md) keeps the original goal and corrections available across sessions, with a fresh check of the current state.
+- [Verification](skills/the-orchestrator/references/verification.md) checks real user flows, corrects failures and reports what remains uncertain.
 
-[Installation and removal](docs/install.md) · [Evaluation scenarios](evals/README.md) · [Credits and inspiration](CREDITS.md) · [MIT license](LICENSE)
+Your host supplies the model, tools and permissions. No separate service, startup hook or extra API key is required. The agent works locally by default. Give it an explicit destination and authorization before a PR, merge or deployment. If delegation or a browser is unavailable, the agent should report that limit.
+
+## Contribute
+
+[Share a reproducible failure or compatibility result](CONTRIBUTING.md) · [Security](SECURITY.md) · [Evaluation scenarios](evals/README.md) · [Credits and inspiration](CREDITS.md)

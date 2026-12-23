@@ -11,4 +11,4 @@ We thank the following creators for ideas and optional workflows.
 
 No upstream pack, installer, logo or hook is bundled. No endorsement is implied. The original project is distributed under the [MIT License](LICENSE).
 
-The optional demo checker uses Microsoft's [Playwright Core](https://github.com/microsoft/playwright) under Apache-2.0. It is a development dependency installed separately. All demo screenshots show the fictional Fieldwork fixture.
+The optional demo checker uses Microsoft's [Playwright Core](https://github.com/microsoft/playwright) under Apache-2.0. It is a development dependency installed separately. The launch walkthrough uses captures of the Overlap demo built for this project. The earlier maintenance exercise uses a fictional Fieldwork fixture.
