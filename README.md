@@ -1,26 +1,28 @@
 # The Orchestrator
 
-**Getting Sh\*t Done** · Local developer preview
+**Getting Sh\*t Done** · [MIT](LICENSE) · [Install guide](docs/install.md) · [Tested agents](docs/compatibility.md)
 
-Give your coding agent one job. It checks how your project works, decides how much help it needs, fixes what it finds and hands you evidence.
+Give your coding agent one job. It investigates how your project works, makes the smallest useful change, then shows what passed and what still needs checking.
 
-> Fix the broken settings menu wherever it’s shared. Follow our existing design. Check it on mobile and desktop. Keep everything local.
+> Fix the settings menu wherever it’s shared. Follow our existing design. Check mobile and desktop. Keep everything local.
 
-The skill handles small fixes directly. For bigger jobs it can coordinate specialists when the host allows it. It tracks what must stay true, checks results and explains anything it could not verify.
+Small fixes stay small. For larger jobs the skill can coordinate independent work, inspect the integrated result and resume from a checkpoint. It works without a companion pack, startup hook or separate API key.
 
-## Install the skill
+## Get started
 
-From the extracted repository, choose **one** command. Inspect [the shell script](orchestrator.sh) first. It copies four text files, refuses to replace an existing install and makes no network calls.
+From this checkout or the extracted **orchestrator-tools** package, run **one** command in a POSIX shell. The [installer](orchestrator.sh) works offline and refuses to overwrite an existing copy.
 
-| Host | POSIX shell | Destination |
+| Your agent | Install | Try in a new chat |
 |---|---|---|
-| Codex | `./orchestrator.sh install codex` | `~/.agents/skills/the-orchestrator/` |
-| Claude Code | `./orchestrator.sh install claude` | `~/.claude/skills/the-orchestrator/` |
-| Project or other client | `./orchestrator.sh install /path/to/project/.agents/skills` | The supplied skills directory plus `the-orchestrator/` |
+| Codex | `sh orchestrator.sh install codex` | `$the-orchestrator Trace the login flow. No edits.` |
+| Claude Code | `sh orchestrator.sh install claude` | `/the-orchestrator Trace the login flow. No edits.` |
+| OpenCode and other compatible clients | `sh orchestrator.sh install universal` | Select **the-orchestrator** in the client. |
 
-**No shell?** Copy [the entire the-orchestrator folder](skills/the-orchestrator) into your client's skills directory, including its references. The core needs no Node, API key, background process or companion pack. Your coding agent supplies its own model, tools and permissions.
+Codex and universal use the same folder. Install once. The universal path also targets Cursor, GitHub Copilot, Gemini CLI, Cline and Windsurf. We verified file placement for those five. [See native test coverage](docs/compatibility.md).
 
-**Scope.** The two shortcuts install for your user. Other tools sharing the same path may see the skill. For one project, use the explicit directory form. See [Agent Skills](https://agentskills.io/specification), [Codex skills](https://developers.openai.com/codex/skills) and [Claude Code skills](https://code.claude.com/docs/en/skills). The copy paths have been checked with temporary homes. Native host discovery and marketplace packages are pending. See [what we tested](docs/evaluation.md).
+**Prefer a plugin?** [Add the local catalog to Codex or Claude Code](docs/install.md#optional-native-plugins). No public directory listing is required. Use one installation method per client.
+
+**No shell?** Copy [the whole skill directory](skills/the-orchestrator) to your host’s skills folder. For one project, updates, removal, Windows or an optional multi-agent installer, see the [install guide](docs/install.md). Your host provides its own model, tools and permissions.
 
 ## Try it on your own code
 
@@ -32,7 +34,6 @@ Start a fresh session in your project. Confirm the skill appears in the host's s
 
 The default implementation boundary is local. A PR, merge, deployment or outreach needs corresponding authority. Turning on a skill does not grant credentials or permissions. Browser verification stays pending if no renderer is available. No automatic telemetry or global instruction edits.
 
-**Update or remove.** Move your installed `the-orchestrator` directory outside the skill search path, preserving any edits. Restart to remove it, or install a reviewed replacement and start a new session. Keep only one discoverable copy. Restore the saved copy if needed.
 
 ## Run the optional challenge
 
@@ -63,4 +64,13 @@ The first check should fail on the untouched starter. The second tests the inclu
 
 Share a small synthetic task, host version, expected behavior and what actually happened. Remove private logs, credentials and customer data. A reproducible counterexample helps us improve a decision without piling on rules.
 
-[Core instructions](skills/the-orchestrator/SKILL.md) · [Evaluation](docs/evaluation.md) · [Credits and licensing status](CREDITS.md)
+[Core instructions](skills/the-orchestrator/SKILL.md) · [Evaluation](docs/evaluation.md) · [Credits](CREDITS.md)
+
+## Check and package
+
+Run `python3 scripts/check.py` (Python 3.9+ and a POSIX shell). The same offline check runs in [CI](.github/workflows/check.yml). It validates the catalogs and skill references, verifies installer behavior in a disposable home and writes two allowlisted archives plus `SHA256SUMS` in `dist/`.
+
+- `the-orchestrator.zip` contains one standalone skill with its references, license and credits.
+- `orchestrator-tools.zip` adds both native manifests, marketplace catalogs, shell installer and setup docs. Use the full source checkout for the optional browser demo.
+
+To verify the downloads against the supplied file list, run `shasum -a 256 -c SHA256SUMS` inside `dist/` (or `sha256sum -c SHA256SUMS` on Linux). See [the evaluation notes](docs/evaluation.md) for what a passing package check covers.

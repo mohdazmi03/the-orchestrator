@@ -1,5 +1,6 @@
 ---
 name: the-orchestrator
+license: MIT
 description: Own an engineering job end to end from intent through verified delivery. Use for coordinated feature work, cross-cutting fixes, performance investigations, releases or resuming such work. Keep simple questions and standalone edits direct unless explicitly invoked.
 ---
 

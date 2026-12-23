@@ -1,0 +1,7 @@
+{
+  "name": "the-orchestrator",
+  "version": "0.2.0-preview.1",
+  "author": { "name": "The Orchestrator contributors" },
+  "description": "Take an engineering task from intent to verified handoff with optional delegation.",
+  "license": "MIT"
+}

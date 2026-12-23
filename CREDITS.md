@@ -9,6 +9,6 @@ We thank the following creators for ideas and optional workflows.
 - [Dietrich Gebert, Ponytail](https://github.com/DietrichGebert/ponytail) — reuse existing solutions and keep changes small.
 - [Agent Skills](https://agentskills.io/specification) — portable skill format.
 
-No upstream pack, installer, logo or hook is bundled. No endorsement is implied. Public licensing and redistribution terms are pending maintainer review.
+No upstream pack, installer, logo or hook is bundled. No endorsement is implied. The original project is distributed under the [MIT License](LICENSE).
 
 The optional demo checker uses Microsoft's [Playwright Core](https://github.com/microsoft/playwright) under Apache-2.0. It is a development dependency installed separately. All demo screenshots show the fictional Fieldwork fixture.
