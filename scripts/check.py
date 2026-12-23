@@ -1,4 +1,4 @@
-"""Build the two offline preview archives, then exercise the unpacked installer."""
+"""Build the offline preview archives, then exercise the unpacked installer."""
 import hashlib
 import json
 import os
@@ -16,7 +16,7 @@ FILES = ["SKILL.md", "LICENSE", "CREDITS.md",
          "references/continuity.md", "references/delegation.md", "references/verification.md"]
 PLUGIN = ["plugin.json", ".agents/plugins/marketplace.json", ".claude-plugin/plugin.json",
           ".claude-plugin/marketplace.json", "LICENSE", "CREDITS.md", "orchestrator.sh",
-          "docs/install.md", "docs/compatibility.md"] + [str(SKILL / f) for f in FILES]
+          ".claude-plugin/icon.png", "docs/install.md", "docs/compatibility.md"] + [str(SKILL / f) for f in FILES]
 
 
 def require(ok, message):
@@ -105,10 +105,26 @@ def exercise(root, home):
     require(sum(f.read_text() == "prior version with edits" for f in saved) == len(hosts), "Missing backups")
 
 
+def challenge(work):
+    base = work / "starter"
+    base.mkdir()
+    engine = (ROOT / "examples/overlap/schedule.mjs").read_text()
+    tests = (ROOT / "scripts/overlap.test.mjs").read_text()
+    # Seed two regressions only in the disposable exercise.
+    broken = engine.replace("run >= duration", "run > duration").replace(
+        "start + duration * minuteMs", "start + 60 * minuteMs")
+    require("run > duration" in broken and "start + 60 * minuteMs" in broken, "Challenge needs updating")
+    (base / "schedule.mjs").write_text(broken)
+    (base / "check.mjs").write_text(tests.replace("../examples/overlap/", "./"))
+    (base / "LICENSE").write_bytes((ROOT / "LICENSE").read_bytes())
+    return package(work, "first-job", base, ["schedule.mjs", "check.mjs", "LICENSE"])
+
+
 def main():
     validate(ROOT)
     with TemporaryDirectory() as tmp:
         work = Path(tmp).resolve()
+        starter = challenge(work)
         skill = package(work, NAME, ROOT / SKILL, FILES)
         plugin = package(work, MARKET, ROOT, PLUGIN)
         unpacked = work / MARKET
@@ -132,13 +148,13 @@ def main():
         require(not dist.is_symlink(), "Refusing linked output directory")
         dist.mkdir(exist_ok=True)
         sums = []
-        for path in [skill, plugin]:
+        for path in [skill, plugin, starter]:
             data = path.read_bytes()
             sums.append(f"{hashlib.sha256(data).hexdigest()}  {path.name}\n")
         checksums = work / "SHA256SUMS"
         checksums.write_text("".join(sums))
         with TemporaryDirectory(dir=dist) as tmp:
-            for item in (skill, plugin, checksums):
+            for item in (skill, plugin, starter, checksums):
                 staged = Path(tmp) / item.name
                 staged.write_bytes(item.read_bytes())
                 staged.replace(dist / item.name)

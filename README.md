@@ -1,9 +1,11 @@
+<p align="center"><img src=".claude-plugin/icon.png" width="64" alt=""></p>
 <h1 align="center">The Orchestrator</h1>
 
 <p align="center"><strong>Getting Sh*t Done</strong> · Give your coding agent the whole job.</p>
 
 <p align="center">
   <a href="#install">Install</a> ·
+  <a href="docs/first-job.md">First job</a> ·
   <a href="https://mohdazmi03.github.io/the-orchestrator/">Try the live product</a> ·
   <a href="docs/demo.md">How it shipped</a> ·
   <a href="docs/compatibility.md">Tested agents</a> ·
@@ -18,21 +20,26 @@ Describe what you want to achieve. **The Orchestrator** turns that goal into acc
 
 ## Install
 
-For Codex, Claude Code and other compatible agents, run this in your project with Node.js 22.20+ and npm. Choose your scope and agents, then review the destination. The optional `find-skills` prompt can be declined.
+**New here?** [Try a ten-minute job in a disposable project](docs/first-job.md). Start with five failing checks. Ask your agent to repair the scheduler, then verify the result yourself.
+
+**Bring your own project** with Node.js 22.20+ and npm. Run this where you want the skill available.
 
 ```sh
 npx skills@1.12.2 add mohdazmi03/the-orchestrator --skill the-orchestrator
 ```
 
-[Shell, ZIP and native plugins](docs/install.md) · [Update or uninstall](docs/install.md#install-from-github)
+Choose **Project** for this folder or **Global** for all your projects. Select your agent and review the destination. No companion skill is needed.
 
-Open a fresh chat. Start with `$the-orchestrator` in **Codex** or `/the-orchestrator` in **Claude Code**. For native plugins, use [the namespaced form](docs/install.md#optional-native-plugins). On other supported clients, select the skill by name.
+Open a fresh chat in the project. Try a read-only task.
 
-```text
-$the-orchestrator Build a meeting planner for distributed teams.
-Find times everyone can make, share a link and save a calendar event.
-Verify it on desktop and mobile. Stop at a working local build.
-```
+| Standalone skill | First prompt |
+|---|---|
+| Codex | `$the-orchestrator Trace a user journey. Show files and test steps. No edits.` |
+| Claude Code | `/the-orchestrator Trace a user journey. Show files and test steps. No edits.` |
+
+Expect a trace you can follow in the source and a check you can run. To undo a project install, run `npx skills@1.12.2 remove the-orchestrator` in the same directory. Add `-g` for Global.
+
+[No npm? Use a ZIP or shell](docs/install.md#pinned-release-and-shell-installer) · [Native plugin commands](docs/install.md#optional-native-plugins) · [Other agents](docs/compatibility.md)
 
 ## What happened on a real launch?
 

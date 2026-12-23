@@ -14,12 +14,12 @@ For a project, use `npx skills@1.12.2 update the-orchestrator` or `npx skills@1.
 
 ## Pinned release and shell installer
 
-For a fixed version, download [the preview](https://github.com/mohdazmi03/the-orchestrator/releases/tag/v0.2.0-preview.1). Choose `orchestrator-tools.zip` for shell or plugin installation, or `the-orchestrator.zip` for [manual installation](#without-a-shell). Save `SHA256SUMS` alongside the download. Compare the matching line with `shasum -a 256 orchestrator-tools.zip` or `sha256sum orchestrator-tools.zip` on Linux. Substitute the standalone filename if needed.
+For a fixed version, download [the preview](https://github.com/mohdazmi03/the-orchestrator/releases/tag/v0.2.0-preview.2). Choose `orchestrator-tools.zip` for shell or plugin installation, or `the-orchestrator.zip` for [manual installation](#without-a-shell). Save `SHA256SUMS` alongside the download. Compare the matching line with `shasum -a 256 orchestrator-tools.zip` or `sha256sum orchestrator-tools.zip` on Linux. Substitute the standalone filename if needed.
 
 Extract the archive and open the `orchestrator-tools` directory. Alternatively, fetch the source with Git to include the demo.
 
 ```sh
-git clone --depth 1 --branch v0.2.0-preview.1 https://github.com/mohdazmi03/the-orchestrator.git
+git clone --depth 1 --branch v0.2.0-preview.2 https://github.com/mohdazmi03/the-orchestrator.git
 cd the-orchestrator
 ```
 
